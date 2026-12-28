@@ -44,17 +44,6 @@ jobs:
       - name: Extract source archive
         run: unzip -q Aura-AI-v4.5-Aura-Flash-source.zip
 
-      - name: Configure Firebase for the app
-        working-directory: aura-ai-v4.5
-        env:
-          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
-            echo "::error::Add the app's google-services.json contents as the repository Actions secret GOOGLE_SERVICES_JSON."
-            exit 1
-          fi
-          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
-
       - name: Build debug APK
         working-directory: aura-ai-v4.5
         run: |
