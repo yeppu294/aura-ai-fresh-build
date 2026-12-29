@@ -48,7 +48,7 @@ jobs:
         working-directory: aura-ai-v4.5
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          ./gradlew :app:compileDebugUnitTestKotlin :app:assembleDebug --no-daemon --stacktrace
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
