@@ -7,6 +7,12 @@ on:
       - "Aura-AI-v4.5-Aura-Flash-source.zip"
       - ".github/workflows/build-apk.yml"
   workflow_dispatch:
+    inputs:
+      live_kilo_smoke:
+        description: Run one anonymous live Kilo streaming/tool request
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -43,6 +49,11 @@ jobs:
 
       - name: Extract source archive
         run: unzip -q Aura-AI-v4.5-Aura-Flash-source.zip
+
+      - name: Verify live anonymous Kilo tool streaming
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.live_kilo_smoke }}
+        continue-on-error: true
+        run: python3 aura-ai-v4.5/scripts/kilo-anonymous-smoke.py
 
       - name: Build debug APK
         working-directory: aura-ai-v4.5
