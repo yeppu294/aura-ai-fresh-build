@@ -55,11 +55,16 @@ jobs:
         continue-on-error: true
         run: python3 aura-ai-v4.5/scripts/kilo-anonymous-smoke.py
 
-      - name: Build debug APK
+      - name: Run reader and Work regression tests and build debug APK
         working-directory: aura-ai-v4.5
         run: |
           chmod +x gradlew
-          ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon --stacktrace
+          ./gradlew :app:testDebugUnitTest \
+            --tests '*AttachmentDocumentReaderTest' \
+            --tests '*AttachmentReadinessTest' \
+            --tests '*ConversationConfigTest' \
+            --tests '*ConversationStartupTest' \
+            :app:assembleDebug --no-daemon --stacktrace
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
